@@ -1,0 +1,37 @@
+name: Publish V8 stage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: stage-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Retrieve the V8 stage master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v8 --pattern 'ongunu-stage.mp4' --dir site
+          echo '3740a21e92e8bed5793c2ea6f29d0f74b954d8aeca8cdf2af7388d4ca171b582  site/ongunu-stage.mp4' | sha256sum --check
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.stage.outputs.page_url }}
+    steps:
+      - id: stage
+        uses: actions/deploy-pages@v4
