@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/poster.jpg" type="image/jpeg">
 <title>ongunu · 龙韵竹 ｜ V8 现场播放台</title>
 <style>
 :root { color-scheme:dark; --bg:#171817; --surface:#20211f; --edge:#393a36; --dim:#b0b1a9; --text:#f5f4ed; --lime:#daf58b; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
@@ -438,7 +439,7 @@ function openProjection() {
   if (!win) { note('浏览器拦截了输出页。允许此页面弹出窗口后重试，或使用本屏全屏。',true); return; }
   projection=win;
   win.document.open();
-  win.document.write('<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>ongunu V8 · 舞台输出</title><style>html,body{margin:0;background:#000;width:100%;height:100%;overflow:hidden}.picture,.slices{position:absolute;inset:0;width:100%;height:100%}.picture.strobe-on{filter:invert(1)}video,.slices{width:100%;height:100%;object-fit:contain}video{display:block}html:fullscreen,html:-webkit-full-screen{cursor:none}</style><body><div class="picture"><video aria-label="舞台输出" playsinline muted disablepictureinpicture></video><canvas class="slices" width="1920" height="1080" hidden aria-hidden="true"></canvas></div></body></html>');
+  win.document.write('<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><title>ongunu V8 · 舞台输出</title><style>html,body{margin:0;background:#000;width:100%;height:100%;overflow:hidden}.picture,.slices{position:absolute;inset:0;width:100%;height:100%}.picture.strobe-on{filter:invert(1)}video,.slices{width:100%;height:100%;object-fit:contain}video{display:block}html:fullscreen,html:-webkit-full-screen{cursor:none}</style><body><div class="picture"><video aria-label="舞台输出" playsinline muted disablepictureinpicture></video><canvas class="slices" width="1920" height="1080" hidden aria-hidden="true"></canvas></div></body></html>');
   win.document.close();
   frame=win.document.querySelector('video');
   frame.muted=true; frame.poster=film.poster; frame.src=film.currentSrc || film.src;
